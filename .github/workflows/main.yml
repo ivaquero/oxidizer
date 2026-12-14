@@ -16,8 +16,11 @@ jobs:
     name: Test oxidizer on macOS
     runs-on: ${{ matrix.os }}
     strategy:
+      # 一个 runner 标签失效时不要连带取消另一个 macOS job。
+      fail-fast: false
       matrix:
-        os: [macos-15, macos-14]
+        # macos-14 已于 2026-11-02 从 GitHub Actions 退役，改用当前 GA 的 macos-26。
+        os: [macos-26, macos-15]
     steps:
       - uses: actions/checkout@v7
       - name: Set up Homebrew
