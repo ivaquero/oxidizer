@@ -12,6 +12,7 @@ Icon
 # Local History for Visual Studio Code
 .history/
 .vscode
+.workbuddy
 
 # oxidizer
 addons
